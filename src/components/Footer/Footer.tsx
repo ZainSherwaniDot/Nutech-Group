@@ -5,6 +5,7 @@ import { subCompanies } from "@/data/companies";
 import styles from "./Footer.module.css";
 
 const QUICK_LINKS = [
+  { label: "Companies", href: "/companies" },
   { label: "Vendors", href: "/vendors" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
