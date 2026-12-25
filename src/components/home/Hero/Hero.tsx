@@ -272,7 +272,8 @@ export default function Hero() {
           </div>
 
           {/* RIGHT – Company Cards */}
-          <div className={styles.heroRight}>
+          {/* old */}
+          {/* <div className={styles.heroRight}>
             {subCompanies.map(({ id, icon, chip, name, sub, cardClass, hrefLink }) => (
               <Link
                 key={id}
@@ -286,6 +287,28 @@ export default function Hero() {
                 <span className={styles.cardArrow}>↗</span>
               </Link>
             ))}
+          </div> */}
+          <div className={styles.heroRight}>
+            {subCompanies.map(({ id, icon, chip, name, sub, cardClass, hrefLink }) => (
+              <Link
+                key={id}
+                href={hrefLink}
+                className={`${styles.companyCard} ${styles[cardClass]}`}
+              >
+                <Image className={styles.cardIcon} src={icon} alt="" width={256} height={256} />
+                <div className={styles.chip}>{chip}</div>
+                <div className={styles.cardName}>Nutech{name}</div>
+                <div className={styles.cardSub}>{sub}</div>
+                <span className={styles.cardArrow}>↗</span>
+              </Link>
+            ))}
+            <Link href="/one-bridge" className={styles.companyCard} >
+              <Image className={styles.cardIcon} src="" alt="" width={256} height={256} />
+              <div className={styles.chip}>Travel</div>
+              <div className={styles.cardName}>One Bridge by Nutech Group</div>
+              <div className={styles.cardSub}>Something, Something and Something</div>
+              <span className={styles.cardArrow}>↗</span>
+            </Link>
           </div>
 
         </section>
