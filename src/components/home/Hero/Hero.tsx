@@ -297,7 +297,7 @@ export default function Hero() {
               >
                 <Image className={styles.cardIcon} src={icon} alt="" width={256} height={256} />
                 <div className={styles.chip}>{chip}</div>
-                <div className={styles.cardName}>Nutech{name}</div>
+                <div className={styles.cardName}>Nutech {name}</div>
                 <div className={styles.cardSub}>{sub}</div>
                 <span className={styles.cardArrow}>↗</span>
               </Link>
