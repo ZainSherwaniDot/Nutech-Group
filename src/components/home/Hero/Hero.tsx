@@ -305,7 +305,7 @@ export default function Hero() {
             <Link href="/one-bridge" className={styles.companyCard} >
               <Image className={styles.cardIcon} src="/icon.png" alt="" width={256} height={256} />
               <div className={styles.chip}>Travel</div>
-              <div className={styles.cardName}>One Bridge by Nutech Group</div>
+              <div className={styles.cardName}>One Bridge<br />- by Nutech Group</div>
               <div className={styles.cardSub}>Something, Something and Something</div>
               <span className={styles.cardArrow}>↗</span>
             </Link>
