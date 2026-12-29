@@ -79,6 +79,19 @@
   /* --cta-action-text: var(--background); */
 }
 
+.mainCTA[data-theme="bridge"] {
+  --cta-accent: var(--company-bridge);
+  --cta-accent-rgb: var(--company-bridge-rgb);
+  --cta-accent-strong: var(--company-bridge-sapphire);
+  --cta-secondary-rgb: var(--company-bridge-rgb);
+}
+
+.mainCTA[data-theme="bridge"] .lead { color: #b4c3da; }
+.mainCTA[data-theme="bridge"] .formCard {
+  animation: none;
+  scroll-margin-top: 124px;
+}
+
 .mainCTA::before {
   content: "";
   position: absolute;

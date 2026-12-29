@@ -79,7 +79,7 @@ export default function MainSection() {
           </h1>
           <p className={styles.lead}>
             Whether your inquiry belongs with Automotive, Solar & Power,
-            Distribution, Logistics, Telecom, Technologies, or the group office,
+            Distribution, Logistics, Telecom, Technologies, One Bridge, or the group office,
             we will help route it to the right place.
           </p>
 
@@ -100,7 +100,7 @@ export default function MainSection() {
             <Building2 aria-hidden="true" size={24} strokeWidth={1.7} />
           </span>
           <p className={styles.panelKicker}>Group routing</p>
-          <h2>One inquiry can reach all six companies.</h2>
+          <h2>One point of contact for all seven companies.</h2>
           <p>
             Send the context once and we will connect it to the relevant
             company, market, or partnership conversation.
@@ -163,9 +163,9 @@ export default function MainSection() {
             one business area.
           </p>
           <div className={styles.companyLinks}>
-            {subCompanies.map(({ id, name, hrefLink }) => (
+            {subCompanies.map(({ id, fullName, hrefLink }) => (
               <Link key={id} href={hrefLink}>
-                Nutech {name}
+                {fullName}
               </Link>
             ))}
           </div>

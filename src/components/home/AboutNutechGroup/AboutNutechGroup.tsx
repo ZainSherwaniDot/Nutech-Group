@@ -45,7 +45,7 @@ export default function AboutNutechGroup() {
           </p>
 
           <p className={styles.bodyCopy}>
-            Founded with a forward-looking vision, Nutech Group unites six specialized businesses under one umbrella. Backed by leadership with decades of industry experience, we combine proven expertise with fresh perspectives to deliver reliable solutions, foster innovation, and create long-term value for our clients, partners, and communities.
+            Nutech Group brings together seven specialized businesses. Our founders draw on decades of industry experience to help each company build lasting relationships with customers, suppliers and partners across the region.
           </p>
 
           <div className={styles.actions}>
@@ -87,7 +87,7 @@ export default function AboutNutechGroup() {
 
           <dl className={styles.metrics}>
             <div>
-              <dt>6</dt>
+              <dt>{subCompanies.length}</dt>
               <dd>Focused companies</dd>
             </div>
             <div>

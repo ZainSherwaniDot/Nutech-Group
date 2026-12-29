@@ -5,6 +5,7 @@ import {
   Boxes,
   CarFront,
   CircuitBoard,
+  Globe2,
   RadioTower,
   SolarPanel,
   Truck,
@@ -70,6 +71,14 @@ const INDUSTRY_COPY: Record<string, Industry> = {
     cardClass: "themeTechnology",
     Icon: CircuitBoard,
   },
+  bridge: {
+    market: "Business & Travel Services",
+    audience: "Entrepreneurs, businesses and international travelers",
+    text: "One Bridge helps clients set up a company in Dubai, prepare visa applications, plan travel and manage government paperwork.",
+    capabilities: ["Business setup", "Visas", "Travel", "PRO services"],
+    cardClass: "themeBridge",
+    Icon: Globe2,
+  },
 };
 
 const INDUSTRIES = subCompanies.map((company) => ({
@@ -88,15 +97,15 @@ export default function IndustriesWeServe() {
           <p className={styles.eyebrow}>Industries We Serve</p>
 
           <h2 id="industries-we-serve-title" className={styles.title}>
-            Six companies serving six connected markets.
+            Seven companies serving seven connected markets.
           </h2>
         </div>
 
         <div className={styles.summaryBlock}>
           <p>
-            Nutech Group&apos;s market coverage comes directly from its operating
-            companies: automotive service, energy and power, distribution,
-            logistics, telecom infrastructure, and software technology.
+            Our companies serve customers in automotive, energy, distribution,
+            logistics, telecom, technology and business services. One Bridge
+            also helps individuals and teams plan international travel.
           </p>
 
           <Link href="/companies" className={styles.sectionLink}>
@@ -109,7 +118,7 @@ export default function IndustriesWeServe() {
       <div className={styles.marketLayout}>
         <aside className={styles.marketSignal} aria-label="Industry coverage summary">
           <span className={styles.signalKicker}>Company-led coverage</span>
-          <strong>6</strong>
+          <strong>{subCompanies.length}</strong>
           <p>
             Focused companies, each serving a clear market while staying
             connected through one group.
@@ -117,12 +126,12 @@ export default function IndustriesWeServe() {
         </aside>
 
         <div className={styles.industryGrid} aria-label="Industries Nutech Group serves">
-          {INDUSTRIES.map(({ id, name, market, audience, text, capabilities, cardClass, hrefLink, Icon }, index) => (
+          {INDUSTRIES.map(({ id, fullName, market, audience, text, capabilities, cardClass, hrefLink, Icon }, index) => (
             <Link
               key={id}
               href={hrefLink}
               className={`${styles.marketCard} ${styles[cardClass]}`}
-              aria-label={`View Nutech ${name}`}
+              aria-label={`View ${fullName}`}
             >
               <div className={styles.cardTop}>
                 <span className={styles.iconWrap}>
@@ -132,7 +141,7 @@ export default function IndustriesWeServe() {
               </div>
 
               <h3>{market}</h3>
-              <p className={styles.scope}>Nutech {name}</p>
+              <p className={styles.scope}>{fullName}</p>
               <p className={styles.audience}>{audience}</p>
               <p className={styles.cardText}>{text}</p>
 

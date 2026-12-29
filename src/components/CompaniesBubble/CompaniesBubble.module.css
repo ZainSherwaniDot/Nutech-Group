@@ -3,10 +3,10 @@
 .bubble {
   position: fixed;
   top: 50%;
-  right: 28px;
+  right: 14px;
   transform: translateY(-50%);
-  width: 64px;
-  height: 64px;
+  width: 50px;
+  height: 50px;
   box-sizing: border-box;
   border-radius: var(--z-border-radius);
   border: none;
@@ -81,7 +81,7 @@
   right: 130px;
   transform: translateY(-50%);
   width: 350px;
-  max-height: min(620px, 86vh);
+  max-height: min(700px, 90dvh);
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
@@ -124,10 +124,6 @@
 .card:focus-visible {
   outline: 2px solid var(--chub-line);
   outline-offset: 2px;
-}
-
-.cardList:has(.card:hover),.cardList:has(.card:focus-visible){
-    overflow: visible;
 }
 
 .cardIcon {

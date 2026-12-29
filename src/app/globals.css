@@ -39,6 +39,11 @@
   --company-telecom-rgb: 189, 16, 224;
   --company-tech: #14b8a6;
   --company-tech-rgb: 20, 184, 166;
+  --company-bridge: #81b8ff;
+  --company-bridge-rgb: 129, 184, 255;
+  --company-bridge-sapphire: #083cad;
+  --company-bridge-navy: #091b3a;
+  --company-bridge-gold: #ffbe3d;
 
   /* ------------- Sub-Companies Bubble ------------- */
   --chub-paper: #fbfaf7;

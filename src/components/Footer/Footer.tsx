@@ -38,9 +38,9 @@ export default function Footer() {
           </Link>
 
           <p className={styles.brandText}>
-            Nutech Group brings focused companies together across automotive,
-            energy, distribution, logistics, telecom, and technology to serve
-            practical business needs across the MEA region.
+            Nutech Group serves the Middle East and Africa through seven companies.
+            One Bridge adds business setup and travel services to our work in
+            automotive, energy, distribution, logistics, telecom and technology.
           </p>
 
           <div className={styles.contactList} aria-label="Nutech Group contact details">
@@ -63,9 +63,9 @@ export default function Footer() {
           <div>
             <h2>Companies</h2>
             <ul>
-              {subCompanies.map(({ id, name, hrefLink }) => (
+              {subCompanies.map(({ id, fullName, hrefLink }) => (
                 <li key={id}>
-                  <Link href={hrefLink}>Nutech {name}</Link>
+                  <Link href={hrefLink}>{fullName}</Link>
                 </li>
               ))}
             </ul>

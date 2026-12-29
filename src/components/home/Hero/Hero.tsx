@@ -8,13 +8,6 @@ import { subCompanies } from "@/data/companies";
 import { FaInstagram, FaLinkedin, FaFacebook, FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
-// ── Data ──────────────────────────────────────────────────────────────────────
-// const STATS = [
-//   { num: '6', suffix: '+',  label: 'Sectors' },
-//   { num: '20', suffix: '+', label: 'Years Active' },
-//   { num: '1',  suffix: 'K+', label: 'Employees' },
-// ];
-
 // ── Canvas animation constants ────────────────────────────────────────────────
 const SPACING        = 55;
 const INFLUENCE_RADIUS = 180;
@@ -229,9 +222,8 @@ export default function Hero() {
             </h1>
 
             <p className={styles.heroDesc}>
-              Nutech Group operates six industry-defining companies
-              {/* across automotive, energy, distribution, logistics, telecom, and technology */}
-              — driving growth across the MEA region with diversified excellence.
+              Nutech Group brings together seven companies serving businesses
+              and individuals across the Middle East and Africa.
             </p>
 
             <div className={styles.heroActions}>
@@ -245,14 +237,6 @@ export default function Hero() {
             </div>
 
             <div className={styles.contactDetails}>
-              {/* {STATS.map(({ num, suffix, label }) => (
-                <div key={label}>
-                  <div className={styles.emailAndPhone}>
-                    {num}<span>{suffix}</span>
-                  </div>
-                  <div className={styles.statLabel}>{label}</div>
-                </div>
-              ))} */}
               <div className={styles.emailAndPhone}>
                 <Link href={"mailto:info@nutech-group.com"} target="_blank" rel="noopener noreferrer">
                   <span><MdEmail /></span>info@nutech-group.com
@@ -272,43 +256,21 @@ export default function Hero() {
           </div>
 
           {/* RIGHT – Company Cards */}
-          {/* old */}
-          {/* <div className={styles.heroRight}>
-            {subCompanies.map(({ id, icon, chip, name, sub, cardClass, hrefLink }) => (
-              <Link
-                key={id}
-                href={hrefLink}
-                className={`${styles.companyCard} ${styles[cardClass]}`}
-              >
-                <Image className={styles.cardIcon} src={icon} alt="" width={256} height={256} />
-                <div className={styles.chip}>{chip}</div>
-                <div className={styles.cardName}>Nutech<br />{name}</div>
-                <div className={styles.cardSub}>{sub}</div>
-                <span className={styles.cardArrow}>↗</span>
-              </Link>
-            ))}
-          </div> */}
           <div className={styles.heroRight}>
-            {subCompanies.map(({ id, icon, chip, name, sub, cardClass, hrefLink }) => (
+            {subCompanies.map(({ id, icon, iconOnDark, chip, namePrefix, fullName, sub, cardClass, hrefLink, isNew }) => (
               <Link
                 key={id}
                 href={hrefLink}
                 className={`${styles.companyCard} ${styles[cardClass]}`}
               >
-                <Image className={styles.cardIcon} src={icon} alt="" width={256} height={256} />
-                <div className={styles.chip}>{chip}</div>
-                <div className={styles.cardName}>Nutech {name}</div>
+                <Image className={styles.cardIcon} src={iconOnDark ?? icon} alt="" width={64} height={64} />
+                <span className={styles.chip}>{namePrefix ? chip : "By Nutech Group"}</span>
+                <div className={styles.cardName}>{fullName}</div>
                 <div className={styles.cardSub}>{sub}</div>
-                <span className={styles.cardArrow}>↗</span>
+                {isNew && <span className={styles.newBadge}>New</span>}
+                <span className={styles.cardArrow} aria-hidden="true">↗</span>
               </Link>
             ))}
-            <Link href="/one-bridge" className={styles.companyCard} >
-              <Image className={styles.cardIcon} src="/icon.png" alt="" width={256} height={256} />
-              <div className={styles.chip}>Travel</div>
-              <div className={styles.cardName}>One Bridge<br />- by Nutech Group</div>
-              <div className={styles.cardSub}>Something, Something and Something</div>
-              <span className={styles.cardArrow}>↗</span>
-            </Link>
           </div>
 
         </section>

@@ -3,8 +3,12 @@
 export interface SubCompany {
   id: string;
   icon: string;
+  iconOnDark?: string;
   chip: string;
   name: string;
+  namePrefix?: string;
+  fullName: string;
+  isNew?: boolean;
   sub: string;
   detail: string;
   cardClass: string;
@@ -13,7 +17,7 @@ export interface SubCompany {
 
 /* ---------------------------------- Data ---------------------------------- */
 
-export const subCompanies: SubCompany[] = [
+const nutechCompanies: Omit<SubCompany, "fullName">[] = [
   {
     id: "auto",
     icon: "/sub-company-icons/auto.png",
@@ -74,4 +78,27 @@ export const subCompanies: SubCompany[] = [
     cardClass: "cardTech",
     hrefLink: "/companies/nutech-technologies",
   },
+];
+
+export const oneBridge: SubCompany = {
+  id: "bridge",
+  icon: "/sub-company-icons/one-bridge.svg",
+  iconOnDark: "/sub-company-icons/one-bridge-light.svg",
+  chip: "Business & Travel",
+  name: "One Bridge",
+  fullName: "One Bridge",
+  sub: "Business setup, visas, travel & PRO services",
+  detail: "One Bridge helps founders and travelers with company formation in Dubai, visa applications, travel plans and government paperwork.",
+  cardClass: "cardBridge",
+  hrefLink: "/companies/one-bridge",
+  isNew: true,
+};
+
+export const subCompanies: SubCompany[] = [
+  ...nutechCompanies.map((company) => ({
+    ...company,
+    namePrefix: "Nutech",
+    fullName: `Nutech ${company.name}`,
+  })),
+  oneBridge,
 ];

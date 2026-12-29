@@ -108,7 +108,7 @@ export default function CompaniesBubble({
 
       {open && (
         <ul className={styles.cardList} ref={listRef} aria-label="Our companies">
-          {companies.map(({ id, icon, name, sub, hrefLink }, i) => (
+          {companies.map(({ id, icon, fullName, sub, hrefLink }, i) => (
             <li
               key={id}
               className={styles.cardItem}
@@ -123,7 +123,7 @@ export default function CompaniesBubble({
               >
                 <span className={styles.cardIcon}><Image src={icon} alt="" width={256} height={256} /></span>
                 <span className={styles.cardText}>
-                  <span className={styles.cardTitle}>Nutech {name}</span>
+                  <span className={styles.cardTitle}>{fullName}</span>
                   <span className={styles.cardDesc}>{sub}</span>
                 </span>
               </Link>

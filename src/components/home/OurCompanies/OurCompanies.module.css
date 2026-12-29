@@ -284,6 +284,37 @@
   --company-rgb: var(--company-tech-rgb);
 }
 
+.cardBridge {
+  --company-accent: var(--company-bridge);
+  --company-rgb: var(--company-bridge-rgb);
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+.cardBridge::after {
+  background: linear-gradient(105deg, #102f64, var(--company-bridge-navy) 55%, #102849);
+}
+
+.cardBridge .shortText { color: #cadbf3; }
+.cardBridge .focus { color: var(--company-accent); }
+.cardBridge .logoWrap { flex-shrink: 0; }
+
+@media (min-width: 761px) {
+  .cardBridge .cardContent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: clamp(24px, 3vw, 60px);
+    align-items: center;
+  }
+
+  .cardBridge .cardTop { grid-row: 1 / 4; flex-direction: column; margin: 0; }
+  .cardBridge .logoWrap { width: 80px; height: 80px; }
+  .cardBridge .logoWrap img { width: 68px; }
+  .cardBridge .focus { margin: 0; }
+  .cardBridge .shortText { margin-top: 10px; max-width: 64ch; }
+  .cardBridge .cardCta { grid-area: 1 / 3 / 4; margin: 0; padding: 0; }
+}
+
 @keyframes companyBorderSpin {
   to {
     transform: rotate(360deg);

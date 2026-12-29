@@ -28,8 +28,8 @@ const REASONS: Reason[] = [
   },
   {
     icon: Building2,
-    title: "Six specialized companies",
-    text: "Each business has a clear mandate across automotive, energy, distribution, logistics, telecom, and technology.",
+    title: "Seven specialized companies",
+    text: "Each team has its own specialty, from automotive equipment and renewable power to business setup and travel.",
     tone: "toneCompanies",
   },
   {
@@ -73,7 +73,7 @@ export default function WhyChooseUs() {
         </div>
 
         <p className={styles.lead}>
-          Nutech Group brings six focused companies under one operating vision,
+          Nutech Group brings seven focused companies under one operating vision,
           combining founder experience, partner relationships, and practical
           delivery across the markets its customers rely on.
         </p>

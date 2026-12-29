@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>One Bridge</title>
+  <path fill="#F3FAFF" d="M9 76C10 46 34 21 64 21c28 0 51 21 55 48l-16 5C97 52 82 39 63 39 42 39 27 55 23 71Z"/>
+  <circle cx="63" cy="63" r="14" fill="#FFC455"/>
+  <path fill="#49BAFF" d="M7 87C46 62 67 107 121 75 86 121 49 77 7 87Z"/>
+  <path fill="#2670E2" d="M26 96C55 91 77 117 104 98 81 126 51 108 26 96Z"/>
+</svg>

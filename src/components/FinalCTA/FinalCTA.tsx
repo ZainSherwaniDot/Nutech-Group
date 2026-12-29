@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Mail, MapPin, Phone, Send, Sparkles } from "lucide-react";
 import { subCompanies } from "@/data/companies";
 import styles from "./FinalCTA.module.css";
@@ -20,6 +21,7 @@ const finalCtaThemes = {
   technology: "tech",
   tech: "tech",
   technologies: "tech",
+  bridge: "bridge",
 } as const;
 
 export type FinalCTATheme = keyof typeof finalCtaThemes;
@@ -27,10 +29,12 @@ type FinalCTAThemeInput = FinalCTATheme | (string & {});
 
 interface FinalCTAProps {
   theme?: FinalCTAThemeInput;
+  serviceField?: ReactNode;
 }
 
-export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
+export default function FinalCTA({ theme = "main", serviceField }: FinalCTAProps) {
   const activeTheme = finalCtaThemes[theme as FinalCTATheme] ?? "main";
+  const isBridge = activeTheme === "bridge";
 
   return (
     <section
@@ -43,13 +47,13 @@ export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
         <p className={styles.eyebrow}>Start The Conversation</p>
 
         <h2 id="final-cta-title" className={styles.title}>
-          Let&apos;s build the future together.
+          {isBridge ? "Talk to One Bridge." : "Let’s build the future together."}
         </h2>
 
         <p className={styles.lead}>
-          Whether you are exploring a partnership, sourcing a solution, or
-          planning a project across one of our markets, Nutech Group is ready to
-          connect the right company, team, and expertise around your next move.
+          {isBridge
+            ? "Tell us what you’re planning and when. The team will confirm which services are available and explain the next steps. Leave passport numbers and other sensitive details out of your message."
+            : "Whether you are exploring a partnership, sourcing a solution, or planning a project across one of our markets, Nutech Group is ready to connect the right company, team, and expertise around your next move."}
         </p>
 
         <div className={styles.contactStack} aria-label="Direct contact details">
@@ -69,7 +73,7 @@ export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
             <span>
               <MapPin aria-hidden="true" size={18} />
             </span>
-            Serving the MEA region
+            {isBridge ? "Business Bay, Dubai" : "Serving the MEA region"}
           </span>
         </div>
 
@@ -84,6 +88,7 @@ export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
 
       <div className={styles.formShell}>
         <form
+          id="inquiry-form"
           className={styles.formCard}
           action={`mailto:${CONTACT_EMAIL}`}
           method="post"
@@ -94,8 +99,8 @@ export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
               <Sparkles aria-hidden="true" size={22} />
             </span>
             <div>
-              <p>Project inquiry</p>
-              <h3>Tell us what you want to do next.</h3>
+              <p>{isBridge ? "One Bridge inquiry" : "Project inquiry"}</p>
+              <h3>{isBridge ? "Request assistance" : "Tell us what you want to do next."}</h3>
             </div>
           </div>
 
@@ -116,27 +121,30 @@ export default function FinalCTA({ theme = "main" }: FinalCTAProps) {
             <input name="company" type="text" autoComplete="organization" />
           </label>
 
-          <label className={styles.field}>
-            <span>Area of interest</span>
-            <select name="area" defaultValue="">
-              <option value="" disabled>
-                Choose a focus
-              </option>
-              {subCompanies.map(({ id, name }) => (
-                <option key={id} value={name}>
-                  Nutech {name}
-                </option>
-              ))}
-              <option value="Group partnership">Group partnership</option>
-            </select>
-          </label>
+          {serviceField ? (
+            <label className={styles.field}>
+              <span>Service</span>
+              {serviceField}
+            </label>
+          ) : (
+            <label className={styles.field}>
+              <span>Area of interest</span>
+              <select name="area" defaultValue="">
+                <option value="" disabled>Choose a focus</option>
+                {subCompanies.map(({ id, name, fullName }) => (
+                  <option key={id} value={name}>{fullName}</option>
+                ))}
+                <option value="Group partnership">Group partnership</option>
+              </select>
+            </label>
+          )}
 
           <label className={styles.field}>
             <span>Message</span>
             <textarea
               name="message"
               rows={5}
-              placeholder="Share a few details about your project, requirement, or partnership idea."
+              placeholder={isBridge ? "What are your plans and preferred dates?" : "Share a few details about your project, requirement, or partnership idea."}
               required
             />
           </label>

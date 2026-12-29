@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, SquareX } from 'lucide-react';
+import { subCompanies } from "@/data/companies";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -36,12 +37,9 @@ export default function Header() {
           <li className={styles.dropdown}>
             <Link className={styles.linkOfSubmenu} href="/companies">Companies</Link>
             <ul className={styles.submenu}>
-              <li><Link href="/companies/nutech-automotive">Nutech Automotive</Link></li>
-              <li><Link href="/companies/nutech-solar">Nutech Solar & Power</Link></li>
-              <li><Link href="/companies/nutech-distribution">Nutech Distribution</Link></li>
-              <li><Link href="/companies/nutech-logistics">Nutech Logistics</Link></li>
-              <li><Link href="/companies/nutech-telecom">Nutech Telecom</Link></li>
-              <li><Link href="/companies/nutech-technologies">Nutech Technologies</Link></li>
+              {subCompanies.map(({ id, hrefLink, fullName }) => (
+                <li key={id}><Link href={hrefLink}>{fullName}</Link></li>
+              ))}
             </ul>
           </li>
           <li><Link href="/vendors">Vendors</Link></li>
@@ -61,12 +59,11 @@ export default function Header() {
             <li className={styles.mobileMenuClose}><Link href="" onClick={() => setMenuOpen(false)}><SquareX /></Link></li>
             <li><Link href="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
             <li><Link href="/companies" onClick={() => setMenuOpen(false)}>Companies</Link></li>
-            <li><Link href="/companies/nutech-automotive" onClick={() => setMenuOpen(false)}>- Nutech Automotive</Link></li>
-            <li><Link href="/companies/nutech-solar" onClick={() => setMenuOpen(false)}>- Nutech Solar & Power</Link></li>
-            <li><Link href="/companies/nutech-distribution" onClick={() => setMenuOpen(false)}>- Nutech Distribution</Link></li>
-            <li><Link href="/companies/nutech-logistics" onClick={() => setMenuOpen(false)}>- Nutech Logistics</Link></li>
-            <li><Link href="/companies/nutech-telecom" onClick={() => setMenuOpen(false)}>- Nutech Telecom</Link></li>
-            <li><Link href="/companies/nutech-technologies" onClick={() => setMenuOpen(false)}>- Nutech Technologies</Link></li>
+            {subCompanies.map(({ id, hrefLink, fullName }) => (
+              <li key={id}>
+                <Link href={hrefLink} onClick={() => setMenuOpen(false)}>- {fullName}</Link>
+              </li>
+            ))}
             <li><Link href="/vendors" onClick={() => setMenuOpen(false)}>Vendors</Link></li>
             <li><Link href="/about" onClick={() => setMenuOpen(false)}>About</Link></li>
             <li><Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link></li>

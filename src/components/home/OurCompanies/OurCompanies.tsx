@@ -10,16 +10,16 @@ export default function OurCompanies() {
       <div className={styles.headerBlock}>
         <p className={styles.eyebrow}>Our Companies</p>
         <h2 id="our-companies-title" className={styles.title}>
-          Six focused companies. One group built to execute.
+          Seven focused companies. One group built to execute.
         </h2>
         <p className={styles.intro}>
-          Explore the businesses carrying Nutech Group across automotive,
-          energy, distribution, logistics, telecom, and technology sectors.
+          Explore our companies in automotive, energy, distribution, logistics,
+          telecom and technology. Meet One Bridge, our newest business and travel services company.
         </p>
       </div>
 
       <div className={styles.companyGrid} aria-label="Nutech Group companies">
-        {subCompanies.map(({ id, icon, chip, name, sub, detail, cardClass, hrefLink }) => (
+        {subCompanies.map(({ id, icon, chip, name, namePrefix, sub, detail, cardClass, hrefLink }) => (
           <Link
             key={id}
             href={hrefLink}
@@ -31,15 +31,17 @@ export default function OurCompanies() {
               <span className={styles.cardTop}>
                 <span className={styles.logoWrap}>
                   <Image
-                    src="/icon.png"
+                    src={namePrefix ? "/icon.png" : icon}
                     alt=""
                     width={52}
                     height={52}
                     aria-hidden="true"
                   />
-                  <span className={styles.logoBadge} aria-hidden="true">
-                    <Image src={icon} alt="" width={256} height={256} />
-                  </span>
+                  {namePrefix && (
+                    <span className={styles.logoBadge} aria-hidden="true">
+                      <Image src={icon} alt="" width={256} height={256} />
+                    </span>
+                  )}
                 </span>
                 <span className={styles.industry}>{chip}</span>
               </span>
@@ -47,7 +49,7 @@ export default function OurCompanies() {
               <span className={styles.focus}>{sub}</span>
 
               <span className={styles.cardName}>
-                <span>Nutech</span>
+                {namePrefix && <span>{namePrefix}</span>}
                 {name}
               </span>
 
