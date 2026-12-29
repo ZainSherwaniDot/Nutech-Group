@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, BriefcaseBusiness, Globe2, Landmark, Plane } from "lucide-react";
 import FinalCTA from "@/components/FinalCTA/FinalCTA";
+import { BusinessSetup, Destinations, InquirySteps } from "./Guides";
 import styles from "./page.module.css";
 
 const services = [
@@ -38,6 +39,8 @@ const services = [
 
 export default function Services() {
   const [service, setService] = useState("");
+  const [destination, setDestination] = useState("");
+  const isTravel = service === "Visa assistance" || service === "Travel & tourism";
 
   return (
     <>
@@ -59,12 +62,13 @@ export default function Services() {
             </article>
           ))}
         </div>
-        <p className={styles.note}>
-          Ask us to confirm support for your destination before making travel plans.
-          Visa decisions and processing times rest with the relevant authorities.
-          One Bridge cannot guarantee an approval or a timeline.
-        </p>
       </section>
+      <BusinessSetup onInquire={() => setService("Business setup")} />
+      <Destinations onChoose={(interest, location) => {
+        setService(interest);
+        setDestination(location);
+      }} />
+      <InquirySteps />
       <FinalCTA
         theme="bridge"
         serviceField={
@@ -78,6 +82,15 @@ export default function Services() {
             </select>
           </>
         }
+        destinationField={isTravel && (
+          <input
+            type="text"
+            name="destination"
+            placeholder="City or country"
+            value={destination}
+            onChange={(event) => setDestination(event.target.value)}
+          />
+        )}
       />
     </>
   );

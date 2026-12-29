@@ -1,5 +1,8 @@
 .hero,
-.services {
+.services,
+.setup,
+.travel,
+.process {
   --gutter: clamp(24px, 5vw, 92px);
   font-family: var(--font-dm-sans), sans-serif;
 }
@@ -68,6 +71,10 @@
 
 .copy h1,
 .services h2,
+.setup h2,
+.travel h2,
+.process h2,
+.city,
 .grid h3 {
   font-family: var(--font-bebas-neue), sans-serif;
   font-weight: 400;
@@ -79,7 +86,8 @@
   font-size: clamp(68px, 7.1vw, 132px);
 }
 
-.copy h1 span { color: var(--company-bridge); }
+.copy h1 span,
+.setup h2 span { color: var(--company-bridge); }
 .copy p {
   max-width: min(40vw, 540px);
   color: #e2ecfa;
@@ -126,10 +134,12 @@
 
 .location svg { color: var(--company-bridge-gold); }
 
-.services {
+.services,
+.setup,
+.travel,
+.process {
   scroll-margin-top: 106px;
   padding: var(--gutter);
-  border-radius: 0 0 var(--b-border-radius) var(--b-border-radius);
   background: #f2f6fc;
   color: var(--company-bridge-navy);
 }
@@ -142,7 +152,10 @@
   background: currentColor;
 }
 
-.services h2 {
+.services h2,
+.setup h2,
+.travel h2,
+.process h2 {
   margin: 20px 0 36px;
   font-size: clamp(48px, 5vw, 86px);
 }
@@ -180,6 +193,7 @@
 
 .grid p,
 .grid li,
+.steps p,
 .note {
   font-size: 15px;
   line-height: 1.6;
@@ -216,12 +230,227 @@
 .grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .note { margin-top: 26px; max-width: 105ch; font-size: 13px; }
 
+.intro {
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.7;
+}
+
+/* Dubai business setup */
+.setup {
+  display: grid;
+  grid-template-columns: 36% 48%;
+  justify-content: space-between;
+  align-items: start;
+  padding-bottom: clamp(105px, 10vw, 185px);
+  background:
+    linear-gradient(90deg, #03132dbd 24%, transparent 41%, #03132dc9 58%),
+    url("/one-bridge-skyline.webp") center bottom / 100% auto no-repeat,
+    #021330;
+  color: white;
+}
+
+.setup .eyebrow { color: var(--company-bridge); }
+.setup h2 { margin-bottom: 22px; }
+.setup h2 span { display: block; }
+.setup .intro { max-width: 38ch; color: #e2ecfa; }
+.topics { border-top: 1px solid #a8caff4d; }
+.topics details { border-bottom: 1px solid #a8caff4d; }
+.topics summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: clamp(17px, 1.7vw, 32px);
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(18px, 1.45vw, 26px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.topics summary::-webkit-details-marker { display: none; }
+.topics summary:hover,
+.topics details[open] summary { color: var(--company-bridge); }
+.topics svg { flex: none; }
+.topics details[open] svg { transform: rotate(45deg); }
+.topics p {
+  max-width: 59ch;
+  margin: -4px 32px 24px 0;
+  color: #d1e2fa;
+  line-height: 1.65;
+}
+
+/* Destination gallery */
+.travel { background: white; }
+.travelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+
+.travel h2 { margin: 0; }
+.travel .intro { max-width: 68ch; color: #405473; }
+.intro a {
+  display: inline-block;
+  color: var(--company-bridge-sapphire);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.options {
+  display: flex;
+  padding: 4px;
+  background: #ecf2fb;
+  border-radius: 8px;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--a-border-radius);
+  cursor: pointer;
+}
+
+.options button:hover { background: #dbe8fb; }
+.options button[aria-pressed="true"] {
+  background: var(--company-bridge-navy);
+  color: white;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.gallery a {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  padding: clamp(16px, 1.8vw, 32px);
+  border-radius: var(--b-border-radius);
+  color: white;
+  background: var(--company-bridge-navy);
+}
+
+/* Keep each frame of the 3 × 2 city mosaic in proportion, even on narrow cards. */
+.photo {
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  height: 102%;
+  aspect-ratio: 4 / 3;
+  background: url("/one-bridge-destinations.webp") no-repeat;
+  background-size: 300% 200%;
+}
+
+.gallery a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 40%, #03143147 62%, #021231eb);
+}
+
+.city { font-size: clamp(30px, 3.2vw, 60px); }
+.gallery svg {
+  flex: none;
+  border: 1px solid #ffffff9c;
+  border-radius: 50%;
+  width: clamp(32px, 2.9vw, 48px);
+  height: auto;
+  padding: 7px;
+}
+
+.gallery a:is(:hover, :focus-visible) svg {
+  color: var(--company-bridge-navy);
+  background: white;
+}
+
+.gallery a:focus-visible,
+.options button:focus-visible,
+.topics summary:focus-visible {
+  outline: 3px solid var(--company-bridge-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo { transition: transform 0.4s ease; }
+  .gallery a:is(:hover, :focus-visible) .photo { transform: scale(1.045); }
+}
+
+/* Inquiry timeline */
+.process { border-radius: 0 0 var(--b-border-radius) var(--b-border-radius); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.steps li { position: relative; }
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  color: var(--company-bridge);
+  background: var(--company-bridge-navy);
+  border-radius: 50%;
+}
+
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 58px;
+  right: -22px;
+  border-top: 1px dashed #91afd7;
+}
+
+.steps h3 {
+  font-size: clamp(18px, 1.4vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.steps h3 span {
+  font: 500 13px var(--font-dm-mono), monospace;
+  color: var(--company-bridge-sapphire);
+  margin-right: 4px;
+}
+
 @media (max-width: 1100px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li:nth-child(2)::before { display: none; }
   .copy p { max-width: 52vw; }
   .hero::before {
     background: linear-gradient(90deg, #06142df5, #061938c7 45%, transparent 90%);
   }
+}
+
+@media (max-width: 960px) {
+  .topics summary { justify-content: flex-start; }
+  .topics svg { order: -1; }
+  .topics p { margin-inline: 34px 0; }
 }
 
 @media (max-width: 760px) {
@@ -245,7 +474,17 @@
   .copy p { max-width: 50ch; font-size: 15px; }
   .actions a { padding: 12px 14px; }
   .location { bottom: 18px; right: 18px; font-size: 10px; }
-  .services { scroll-margin-top: 72px; padding-block: 44px; }
+  .services, .setup, .travel, .process { scroll-margin-top: 72px; padding-block: 44px; }
+  .setup {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 24vw;
+    background-image: linear-gradient(#03132dc9 72%, transparent), url("/one-bridge-skyline.webp");
+  }
+  .setup h2 span { display: inline-block; }
+  .setup .intro { max-width: 54ch; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .options button { padding-inline: 12px; }
 }
 
 @media (max-width: 580px) {
@@ -253,6 +492,29 @@
   .grid article { padding: 24px; }
   .grid h3 { margin-top: 20px; }
   .grid ul { margin-block: 18px 22px; padding-top: 18px; }
-  .services h2 { font-size: 42px; }
+  .services h2, .setup h2, .travel h2, .process h2 { font-size: 42px; }
   .actions a { width: 100%; justify-content: space-between; }
+  .options { width: 100%; }
+  .options button { flex: 1 1 auto; gap: 5px; padding-inline: 4px; font-size: 13px; }
+  .gallery a { aspect-ratio: 4 / 5; padding: 12px; }
+  .gallery svg { position: absolute; top: 10px; right: 10px; background: #071a368c; }
+  .city { font-size: clamp(24px, 6vw, 32px); }
+  .steps { grid-template-columns: 1fr; }
+  .steps li { display: flex; gap: 16px; }
+  .stepIcon { flex: none; margin: 0; }
+  .steps li:not(:last-child)::before {
+    display: block;
+    top: 58px;
+    bottom: -22px;
+    left: 26px;
+    right: auto;
+    border-top: 0;
+    border-left: 1px dashed #91afd7;
+  }
+}
+
+@media (max-width: 370px) {
+  .options svg { display: none; }
+  .gallery a { padding: 10px; }
+  .city { font-size: 22px; }
 }

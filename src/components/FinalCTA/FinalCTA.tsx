@@ -30,9 +30,10 @@ type FinalCTAThemeInput = FinalCTATheme | (string & {});
 interface FinalCTAProps {
   theme?: FinalCTAThemeInput;
   serviceField?: ReactNode;
+  destinationField?: ReactNode;
 }
 
-export default function FinalCTA({ theme = "main", serviceField }: FinalCTAProps) {
+export default function FinalCTA({ theme = "main", serviceField, destinationField }: FinalCTAProps) {
   const activeTheme = finalCtaThemes[theme as FinalCTATheme] ?? "main";
   const isBridge = activeTheme === "bridge";
 
@@ -136,6 +137,13 @@ export default function FinalCTA({ theme = "main", serviceField }: FinalCTAProps
                 ))}
                 <option value="Group partnership">Group partnership</option>
               </select>
+            </label>
+          )}
+
+          {destinationField && (
+            <label className={styles.field}>
+              <span>Destination</span>
+              {destinationField}
             </label>
           )}
 
